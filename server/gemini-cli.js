@@ -85,7 +85,7 @@ async function spawnGemini(command, options = {}, ws) {
           const imageNote = `
 
 [Attached images: ${tempImagePaths.length} image(s) are available at the following paths:]
-${tempImagePaths.map((p, i) => `${i + 1}. ${p}`).join('\n')}`; 
+${tempImagePaths.map((p, i) => `${i + 1}. ${p}`).join('\n')}
           const modifiedCommand = command + imageNote;
           
           // Update the command in args
