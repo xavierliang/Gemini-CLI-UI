@@ -1,7 +1,7 @@
 import React from 'react';
-import { MessageSquare, Folder, Terminal, GitBranch, Globe } from 'lucide-react';
+import { MessageSquare, Folder, Terminal, GitBranch, Globe, RefreshCw } from 'lucide-react';
 
-function MobileNav({ activeTab, setActiveTab, isInputFocused }) {
+function MobileNav({ activeTab, setActiveTab, isInputFocused, onRefreshChat, onRefreshFiles }) {
   // Detect dark mode
   const isDarkMode = document.documentElement.classList.contains('dark');
   const navItems = [
@@ -27,6 +27,14 @@ function MobileNav({ activeTab, setActiveTab, isInputFocused }) {
     }
   ];
 
+  const handleRefresh = () => {
+    if (activeTab === 'chat') {
+      onRefreshChat();
+    } else if (activeTab === 'files') {
+      onRefreshFiles();
+    }
+  };
+
   return (
     <>
       <style>
@@ -45,6 +53,19 @@ function MobileNav({ activeTab, setActiveTab, isInputFocused }) {
         }`}
       >
       <div className="flex items-center justify-around py-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
+        {(activeTab === 'chat' || activeTab === 'files') && (
+          <button
+            onClick={handleRefresh}
+            onTouchStart={(e) => {
+              e.preventDefault();
+              handleRefresh();
+            }}
+            className="flex items-center justify-center p-2 rounded-lg min-h-[40px] min-w-[40px] relative touch-manipulation text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+            aria-label="Refresh"
+          >
+            <RefreshCw className="w-5 h-5" />
+          </button>
+        )}
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;

@@ -12,6 +12,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { RefreshCw } from 'lucide-react';
 import ChatInterface from './ChatInterface';
 import FileTree from './FileTree';
 import CodeEditor from './CodeEditor';
@@ -39,7 +40,9 @@ function MainContent({
   onShowSettings,         // Show tools settings panel
   autoExpandTools,        // Auto-expand tool accordions
   showRawParameters,      // Show raw parameters in tool accordions
-  autoScrollToBottom      // Auto-scroll to bottom when new messages arrive
+  autoScrollToBottom,     // Auto-scroll to bottom when new messages arrive
+  onRefreshChat,
+  onRefreshFiles
 }) {
   const [editingFile, setEditingFile] = useState(null);
 
@@ -151,7 +154,7 @@ function MainContent({
                 </svg>
               </button>
             )}
-            <div className="min-w-0">
+            <div className="min-w-0 flex items-center gap-2">
               {activeTab === 'chat' && selectedSession ? (
                 <div>
                   <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
@@ -179,6 +182,15 @@ function MainContent({
                     {selectedProject.displayName}
                   </div>
                 </div>
+              )}
+               {(activeTab === 'chat' || activeTab === 'files') && (
+                <button
+                  onClick={activeTab === 'chat' ? onRefreshChat : onRefreshFiles}
+                  className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                  aria-label="Refresh"
+                >
+                  <RefreshCw size={16} />
+                </button>
               )}
             </div>
           </div>

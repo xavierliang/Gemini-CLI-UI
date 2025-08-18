@@ -359,6 +359,18 @@ function AppContent() {
     }
   };
 
+  const refreshChat = () => {
+    if (selectedSession) {
+      handleSidebarRefresh();
+    }
+  };
+
+  const refreshFiles = () => {
+    if (selectedProject) {
+      handleSidebarRefresh();
+    }
+  };
+
   const handleProjectDelete = (projectName) => {
     // If the deleted project was currently selected, clear it
     if (selectedProject?.name === projectName) {
@@ -499,6 +511,8 @@ function AppContent() {
           autoExpandTools={autoExpandTools}
           showRawParameters={showRawParameters}
           autoScrollToBottom={autoScrollToBottom}
+          onRefreshChat={refreshChat}
+          onRefreshFiles={refreshFiles}
         />
       </div>
 
@@ -508,6 +522,8 @@ function AppContent() {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           isInputFocused={isInputFocused}
+          onRefreshChat={refreshChat}
+          onRefreshFiles={refreshFiles}
         />
       )}
       {/* Quick Settings Panel - Only show on chat tab */}
