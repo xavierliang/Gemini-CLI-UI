@@ -44,7 +44,7 @@ function MobileNav({ activeTab, setActiveTab, isInputFocused }) {
           isInputFocused ? 'translate-y-full' : 'translate-y-0'
         }`}
       >
-      <div className="flex items-center justify-around py-1">
+      <div className="flex items-center justify-around py-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
