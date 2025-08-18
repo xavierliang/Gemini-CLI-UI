@@ -99,7 +99,7 @@ class SessionManager {
   }
 
   // Build conversation context for Gemini
-  buildConversationContext(sessionId, maxMessages = 10) {
+  buildConversationContext(sessionId, maxMessages = 50) {
     const session = this.sessions.get(sessionId);
     
     if (!session || session.messages.length === 0) {
