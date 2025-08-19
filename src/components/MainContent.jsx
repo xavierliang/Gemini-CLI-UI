@@ -156,47 +156,45 @@ function MainContent({
                 </svg>
               </button>
             )}
-            <div className="min-w-0 flex items-center gap-2">
-              <div className="flex-1 min-w-0">
-                {activeTab === 'chat' && selectedSession ? (
-                  <div>
-                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
-                      {selectedSession.summary}
-                    </h2>
-                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                      {selectedProject.displayName} <span className="hidden sm:inline">• {selectedSession.id}</span>
-                    </div>
+            <div className="flex-1 min-w-0">
+              {activeTab === 'chat' && selectedSession ? (
+                <div>
+                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
+                    {selectedSession.summary}
+                  </h2>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {selectedProject.displayName} <span className="hidden sm:inline">• {selectedSession.id}</span>
                   </div>
-                ) : activeTab === 'chat' && !selectedSession ? (
-                  <div>
-                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                      New Session
-                    </h2>
-                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                      {selectedProject.displayName}
-                    </div>
+                </div>
+              ) : activeTab === 'chat' && !selectedSession ? (
+                <div>
+                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    New Session
+                  </h2>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {selectedProject.displayName}
                   </div>
-                ) : (
-                  <div>
-                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                      {activeTab === 'files' ? 'Project Files' : activeTab === 'git' ? 'Source Control' : 'Project'}
-                    </h2>
-                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                      {selectedProject.displayName}
-                    </div>
+                </div>
+              ) : (
+                <div>
+                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    {activeTab === 'files' ? 'Project Files' : activeTab === 'git' ? 'Source Control' : 'Project'}
+                  </h2>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {selectedProject.displayName}
                   </div>
-                )}
-              </div>
-               {(activeTab === 'chat' || activeTab === 'files') && (
-                <button
-                  onClick={activeTab === 'chat' ? onRefreshChat : onRefreshFiles}
-                  className="flex-shrink-0 p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-                  aria-label="Refresh"
-                >
-                  <RefreshCw size={16} />
-                </button>
+                </div>
               )}
             </div>
+            {(activeTab === 'chat' || activeTab === 'files') && (
+              <button
+                onClick={activeTab === 'chat' ? onRefreshChat : onRefreshFiles}
+                className="flex-shrink-0 p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Refresh"
+              >
+                <RefreshCw size={16} />
+              </button>
+            )}
           </div>
           
           {/* Modern Tab Navigation - Right Side */}
