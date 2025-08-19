@@ -12,6 +12,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { RefreshCw } from 'lucide-react';
 import ChatInterface from './ChatInterface';
 import FileTree from './FileTree';
 import CodeEditor from './CodeEditor';
@@ -39,7 +40,11 @@ function MainContent({
   onShowSettings,         // Show tools settings panel
   autoExpandTools,        // Auto-expand tool accordions
   showRawParameters,      // Show raw parameters in tool accordions
-  autoScrollToBottom      // Auto-scroll to bottom when new messages arrive
+  autoScrollToBottom,     // Auto-scroll to bottom when new messages arrive
+  onRefreshChat,
+  onRefreshFiles,
+  chatRefreshKey,
+  filesRefreshKey
 }) {
   const [editingFile, setEditingFile] = useState(null);
 
@@ -136,7 +141,7 @@ function MainContent({
       {/* Header with tabs */}
       <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-3 sm:p-4 flex-shrink-0">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex-1 flex items-center space-x-2 sm:space-x-3 min-w-0">
             {isMobile && (
               <button
                 onClick={onMenuClick}
@@ -151,7 +156,7 @@ function MainContent({
                 </svg>
               </button>
             )}
-            <div className="min-w-0">
+            <div className="flex-1 min-w-0">
               {activeTab === 'chat' && selectedSession ? (
                 <div>
                   <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
@@ -181,6 +186,15 @@ function MainContent({
                 </div>
               )}
             </div>
+            {(activeTab === 'chat' || activeTab === 'files') && (
+              <button
+                onClick={activeTab === 'chat' ? onRefreshChat : onRefreshFiles}
+                className="flex-shrink-0 p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Refresh"
+              >
+                <RefreshCw size={16} />
+              </button>
+            )}
           </div>
           
           {/* Modern Tab Navigation - Right Side */}
@@ -285,10 +299,14 @@ function MainContent({
             autoExpandTools={autoExpandTools}
             showRawParameters={showRawParameters}
             autoScrollToBottom={autoScrollToBottom}
+            chatRefreshKey={chatRefreshKey}
           />
         </div>
         <div className={`h-full overflow-hidden ${activeTab === 'files' ? 'block' : 'hidden'}`}>
-          <FileTree selectedProject={selectedProject} />
+          <FileTree 
+            selectedProject={selectedProject} 
+            filesRefreshKey={filesRefreshKey}
+          />
         </div>
         <div className={`h-full overflow-hidden ${activeTab === 'shell' ? 'block' : 'hidden'}`}>
           <Shell 

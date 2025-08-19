@@ -7,7 +7,7 @@ import CodeEditor from './CodeEditor';
 import ImageViewer from './ImageViewer';
 import { api } from '../utils/api';
 
-function FileTree({ selectedProject }) {
+function FileTree({ selectedProject, filesRefreshKey }) {
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [expandedDirs, setExpandedDirs] = useState(new Set());
@@ -19,7 +19,7 @@ function FileTree({ selectedProject }) {
     if (selectedProject) {
       fetchFiles();
     }
-  }, [selectedProject]);
+  }, [selectedProject, filesRefreshKey]);
 
   // Load view mode preference from localStorage
   useEffect(() => {

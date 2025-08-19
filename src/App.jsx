@@ -61,6 +61,8 @@ function AppContent() {
     const saved = localStorage.getItem('autoScrollToBottom');
     return saved !== null ? JSON.parse(saved) : true;
   });
+  const [chatRefreshKey, setChatRefreshKey] = useState(0);
+  const [filesRefreshKey, setFilesRefreshKey] = useState(0);
   // Session Protection System: Track sessions with active conversations to prevent
   // automatic project updates from interrupting ongoing chats. When a user sends
   // a message, the session is marked as "active" and project updates are paused
@@ -359,6 +361,9 @@ function AppContent() {
     }
   };
 
+  const refreshChat = () => setChatRefreshKey(prev => prev + 1);
+  const refreshFiles = () => setFilesRefreshKey(prev => prev + 1);
+
   const handleProjectDelete = (projectName) => {
     // If the deleted project was currently selected, clear it
     if (selectedProject?.name === projectName) {
@@ -499,6 +504,10 @@ function AppContent() {
           autoExpandTools={autoExpandTools}
           showRawParameters={showRawParameters}
           autoScrollToBottom={autoScrollToBottom}
+          onRefreshChat={refreshChat}
+          onRefreshFiles={refreshFiles}
+          chatRefreshKey={chatRefreshKey}
+          filesRefreshKey={filesRefreshKey}
         />
       </div>
 
