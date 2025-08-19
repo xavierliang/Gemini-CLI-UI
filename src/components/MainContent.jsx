@@ -141,7 +141,7 @@ function MainContent({
       {/* Header with tabs */}
       <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-3 sm:p-4 flex-shrink-0">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex-1 flex items-center space-x-2 sm:space-x-3 min-w-0">
             {isMobile && (
               <button
                 onClick={onMenuClick}
