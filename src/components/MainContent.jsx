@@ -42,7 +42,9 @@ function MainContent({
   showRawParameters,      // Show raw parameters in tool accordions
   autoScrollToBottom,     // Auto-scroll to bottom when new messages arrive
   onRefreshChat,
-  onRefreshFiles
+  onRefreshFiles,
+  chatRefreshKey,
+  filesRefreshKey
 }) {
   const [editingFile, setEditingFile] = useState(null);
 
@@ -155,38 +157,40 @@ function MainContent({
               </button>
             )}
             <div className="min-w-0 flex items-center gap-2">
-              {activeTab === 'chat' && selectedSession ? (
-                <div>
-                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
-                    {selectedSession.summary}
-                  </h2>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                    {selectedProject.displayName} <span className="hidden sm:inline">• {selectedSession.id}</span>
+              <div className="flex-1 min-w-0">
+                {activeTab === 'chat' && selectedSession ? (
+                  <div>
+                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white truncate">
+                      {selectedSession.summary}
+                    </h2>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      {selectedProject.displayName} <span className="hidden sm:inline">• {selectedSession.id}</span>
+                    </div>
                   </div>
-                </div>
-              ) : activeTab === 'chat' && !selectedSession ? (
-                <div>
-                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    New Session
-                  </h2>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                    {selectedProject.displayName}
+                ) : activeTab === 'chat' && !selectedSession ? (
+                  <div>
+                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                      New Session
+                    </h2>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      {selectedProject.displayName}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div>
-                  <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    {activeTab === 'files' ? 'Project Files' : activeTab === 'git' ? 'Source Control' : 'Project'}
-                  </h2>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                    {selectedProject.displayName}
+                ) : (
+                  <div>
+                    <h2 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                      {activeTab === 'files' ? 'Project Files' : activeTab === 'git' ? 'Source Control' : 'Project'}
+                    </h2>
+                    <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      {selectedProject.displayName}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
                {(activeTab === 'chat' || activeTab === 'files') && (
                 <button
                   onClick={activeTab === 'chat' ? onRefreshChat : onRefreshFiles}
-                  className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                  className="flex-shrink-0 p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                   aria-label="Refresh"
                 >
                   <RefreshCw size={16} />
@@ -297,10 +301,14 @@ function MainContent({
             autoExpandTools={autoExpandTools}
             showRawParameters={showRawParameters}
             autoScrollToBottom={autoScrollToBottom}
+            chatRefreshKey={chatRefreshKey}
           />
         </div>
         <div className={`h-full overflow-hidden ${activeTab === 'files' ? 'block' : 'hidden'}`}>
-          <FileTree selectedProject={selectedProject} />
+          <FileTree 
+            selectedProject={selectedProject} 
+            filesRefreshKey={filesRefreshKey}
+          />
         </div>
         <div className={`h-full overflow-hidden ${activeTab === 'shell' ? 'block' : 'hidden'}`}>
           <Shell 

@@ -1038,7 +1038,7 @@ const ImageAttachment = ({ file, onRemove, uploadProgress, error }) => {
 // - onReplaceTemporarySession: Called to replace temporary session ID with real WebSocket session ID
 //
 // This ensures uninterrupted chat experience by pausing sidebar refreshes during conversations.
-function ChatInterface({ selectedProject, selectedSession, ws, sendMessage, messages, onFileOpen, onInputFocusChange, onSessionActive, onSessionInactive, onReplaceTemporarySession, onNavigateToSession, onShowSettings, autoExpandTools, showRawParameters, autoScrollToBottom }) {
+function ChatInterface({ selectedProject, selectedSession, ws, sendMessage, messages, onFileOpen, onInputFocusChange, onSessionActive, onSessionInactive, onReplaceTemporarySession, onNavigateToSession, onShowSettings, autoExpandTools, showRawParameters, autoScrollToBottom, chatRefreshKey }) {
   const [input, setInput] = useState(() => {
     if (typeof window !== 'undefined' && selectedProject) {
       return localStorage.getItem(`draft_input_${selectedProject.name}`) || '';
@@ -1310,10 +1310,16 @@ function ChatInterface({ selectedProject, selectedSession, ws, sendMessage, mess
     }
   }, [isNearBottom]);
 
-  // Track previous session ID using useRef to properly detect session changes
+  // Track previous session ID and refresh key to properly detect changes
   const previousSessionIdRef = useRef(null);
-  
+  const previousChatRefreshKeyRef = useRef(chatRefreshKey);
+
   useEffect(() => {
+    const refreshTriggered = previousChatRefreshKeyRef.current !== chatRefreshKey;
+    if (refreshTriggered) {
+      previousChatRefreshKeyRef.current = chatRefreshKey;
+    }
+
     // Load session messages when session changes
     const loadMessages = async () => {
       if (selectedSession && selectedProject) {
@@ -1350,6 +1356,20 @@ function ChatInterface({ selectedProject, selectedSession, ws, sendMessage, mess
             // Reset the flag after handling system session change
             setIsSystemSessionChange(false);
           }
+        } else if (refreshTriggered) {
+          // This is the new logic for a refresh
+          setChatMessages([]);
+          setSessionMessages([]);
+          setIsLoadingSessionMessages(true);
+          try {
+            const messages = await loadSessionMessages(selectedProject.name, selectedSession.id);
+            setSessionMessages(messages);
+            if (autoScrollToBottom) {
+              setTimeout(() => scrollToBottom(), 200);
+            }
+          } finally {
+            setIsLoadingSessionMessages(false);
+          }
         }
       } else {
         setChatMessages([]);
@@ -1360,7 +1380,7 @@ function ChatInterface({ selectedProject, selectedSession, ws, sendMessage, mess
     };
     
     loadMessages();
-  }, [selectedSession, selectedProject, loadSessionMessages, scrollToBottom, isSystemSessionChange, autoScrollToBottom]);
+  }, [selectedSession, selectedProject, loadSessionMessages, scrollToBottom, isSystemSessionChange, autoScrollToBottom, chatRefreshKey]);
 
   // Update chatMessages when convertedMessages changes
   useEffect(() => {
